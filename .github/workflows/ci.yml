@@ -81,11 +81,16 @@ jobs:
             --from-literal=PGPASSWORD="$PGPASSWORD" \
             --dry-run=client -o yaml | kubectl apply -f -
 
-      - name: Deploy manifests
+      - name: Deploy postgres and redis
         run: |
-          for f in k8/services/*.yml k8/redis-deployment.yml k8/postgres-aks-deployment.yml \
-                   k8/server-deployment.yml k8/worker-deployment.yml k8/client-deployment.yml \
-                   k8/ingress-aks-svc.yml; do
+          kubectl apply -f k8/postgres-aks-deployment.yml -f k8/redis-deployment.yml
+          kubectl rollout status deployment/postgres-deployment --timeout=300s
+          kubectl rollout status deployment/redis-deployment --timeout=180s
+
+      - name: Deploy application manifests
+        run: |
+          for f in k8/services/*.yml k8/server-deployment.yml k8/worker-deployment.yml \
+                   k8/client-deployment.yml k8/ingress-aks-svc.yml; do
             envsubst '${REGISTRY} ${TAG}' < "$f" | kubectl apply -f -
           done
 
