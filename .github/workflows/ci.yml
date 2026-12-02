@@ -74,7 +74,7 @@ jobs:
 
       - name: Deploy application manifests
         run: |
-          for f in k8/services/*.yml k8/server-aks-deployment.yml k8/worker-aks-deployment.yml \
+          for f in k8/services/*.yml k8/server-deployment.yml k8/worker-aks-deployment.yml \
                    k8/client-aks-deployment.yml k8/ingress-aks-svc.yml; do
             envsubst '${REGISTRY} ${TAG}' < "$f" | kubectl apply -f -
           done
