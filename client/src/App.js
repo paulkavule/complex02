@@ -18,7 +18,7 @@ function App() {
             target="_blank"
             rel="noopener noreferrer"
           >
-            Kubernetes Service Deployment
+            Kubernetes Service Deployment. Azure
           </a>
           <Link to="/">Home</Link>
           <Link to="/otherpage">Other Page</Link>
