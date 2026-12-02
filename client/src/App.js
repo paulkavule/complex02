@@ -21,7 +21,7 @@ function App() {
             AKS Deployment. Azure Portal
           </a>
           <Link to="/">Home</Link>
-          <Link to="/otherpage">Other Page</Link>
+          <Link to="/otherpage">Others</Link>
         </header>
         <div>
           <Route exact path="/" component={Fib} />
