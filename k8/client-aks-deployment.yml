@@ -14,6 +14,6 @@ spec:
     spec:
       containers:
         - name: clientapp
-          image: ${REGISTRY}/kb8-tut/client:${TAG}
+          image: ${REGISTRY}/kb8-complex/client:${TAG}
           ports:
             - containerPort: 3000

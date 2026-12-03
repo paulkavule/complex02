@@ -14,7 +14,7 @@ spec:
     spec:
       containers:
         - name: workerapp
-          image: ${REGISTRY}/kb8-tut/worker:${TAG} 
+          image: ${REGISTRY}/kb8-complex/worker:${TAG} 
           env:
           - name: REDIS_HOST
             value: redis-clusterip-svc
