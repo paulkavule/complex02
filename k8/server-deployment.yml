@@ -16,7 +16,7 @@ spec:
       #   - name: acr-secret
       containers:
         - name: serverapp
-          image: ${REGISTRY}/kb8-tut/server:${TAG}
+          image: ${REGISTRY}/kb8-complex/server:${TAG}
           ports:
             - containerPort: 5000
           env:
